@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emotional Cinema Lite</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #080b16;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 35px 15px;
+}
+
+header h1 {
+  font-size: clamp(30px, 6vw, 48px);
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+header p { color: #aab4ca; }
+
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 15px;
+}
+
+#cinema {
+  min-height: 370px;
+  padding: 35px 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg,#152b50,#49315f);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: background 1s;
+}
+
+#cinema h2 {
+  font-size: 38px;
+}
+
+#cinema p {
+  max-width: 620px;
+  line-height: 1.8;
+  font-size: 18px;
+}
+
+#quote {
+  font-style: italic;
+  color: #f2d7ad;
+}
+
+.panel {
+  background: #151d30;
+  padding: 24px;
+  margin-top: 20px;
+  border-radius: 16px;
+}
+
+.emotions, .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  background: #263650;
+  border: 1px solid #586b89;
+  color: white;
+  padding: 13px 18px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover, button.active {
+  background: #7655bb;
+}
+
+input {
+  width: 100%;
+  accent-color: #a58bff;
+}
+
+#status {
+  color: #9ee5bd;
+  margin-top: 18px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #8290aa;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>AN EXPERIMENT IN EMOTIONALLY ADAPTIVE STORYTELLING</div>
+  <h1>EMOTIONAL CINEMA LITE</h1>
+  <p>One story. Different emotions. Different experiences.</p>
+</header>
+
+<main>
+
+<section id="cinema">
+  <div>✦ YOUR CINEMATIC JOURNEY ✦</div>
+  <h2 id="title">The Last Light</h2>
+  <p id="story">
+    A traveller enters an abandoned city.
+    The last light of the evening touches the horizon.
+    What should this story feel like?
+  </p>
+  <p id="quote">"Every journey begins with a feeling."</p>
+</section>
+
+<section class="panel">
+  <h3>01 — Choose your emotion</h3>
+
+  <div class="emotions">
+    <button data-emotion="joy">😊 Joy</button>
+    <button data-emotion="sadness">🌧 Sadness</button>
+    <button data-emotion="fear">🌑 Fear</button>
+    <button data-emotion="surprise">✨ Surprise</button>
+    <button data-emotion="calm">🌿 Calm</button>
+  </div>
+
+  <h3>02 — Emotional intensity</h3>
+  <input type="range" id="intensity" min="1" max="10" value="5">
+  <p>Intensity: <span id="level">5</span>/10</p>
+
+  <div class="actions">
+    <button id="next">▶ Next Scene</button>
+    <button id="sound">♫ Enable Sound</button>
+    <button id="reset">↺ Restart</button>
+  </div>
+
+  <p id="status">Waiting for your emotional input...</p>
+</section>
+
+<section class="panel">
+  <h3>03 — How did you experience this scene?</h3>
+  <p>Tell the cinematic experience engine how the scene made you feel.</p>
+
+  <div class="emotions">
+    <button onclick="viewerFeedback('More emotional')">
+      ❤️ More emotional
+    </button>
+    <button onclick="viewerFeedback('More immersive')">
+      🎬 More immersive
+    </button>
+    <button onclick="viewerFeedback('More peaceful')">
+      🌿 More peaceful
+    </button>
+    <button onclick="viewerFeedback('More suspenseful')">
+      ⚡ More suspenseful
+    </button>
+  </div>
+
+  <p id="feedbackStatus">Waiting for viewer feedback...</p>
+</section>
+
+<section class="panel">
+  <h3>About this experiment</h3>
+  <p>
+    Emotional Cinema Lite explores the possibilities of
+    emotionally adaptive storytelling.
+  </p>
+  <p>
+    Viewer-selected emotional inputs influence narrative,
+    cinematic atmosphere, visual brightness and ambient sound.
+  </p>
+  <p>
+    This is an independent experimental prototype inspired
+    by the vision of emotionally responsive cinema.
+    It is not affiliated with or endorsed by Emotional Films.
+  </p>
+</section>
+
+</main>
+
+
+<footer>
+  <h3>EMOTIONAL CINEMA LITE</h3>
+
+  <p>
+    An independent exploration of emotionally adaptive storytelling.
+  </p>
+
+  <p>
+    Exploring the intersection of emotional interaction,
+    narrative adaptation, visual atmosphere and sound.
+  </p>
+
+  <p>
+    Created as an independent experimental project inspired
+    by the vision of emotionally responsive cinema.
+  </p>
+
+  <p>
+    Built with HTML, CSS and JavaScript.
+  </p>
+
+  <p>
+    © 2026 Emotional Cinema Lite · Independent Prototype
+  </p>
+</footer>
+
+<script>
+const emotions = {
+  joy: {
+    background: "linear-gradient(135deg,#d18b37,#7d456e)",
+    title: "A World Reborn",
+    story: "The traveller discovers a beautiful garden in the forgotten city. A child's laughter breaks the silence. For the first time, the city feels alive.",
+    quote: "Perhaps hope was waiting here all along.",
+    frequency: 440
+  },
+
+  sadness: {
+    background: "linear-gradient(135deg,#142a49,#42577b)",
+    title: "Echoes of Yesterday",
+    story: "Rain falls over empty streets. The traveller discovers an old photograph and remembers someone who once made this place feel like home.",
+    quote: "Some memories never leave us.",
+    frequency: 220
+  },
+
+  fear: {
+    background: "linear-gradient(135deg,#080b18,#472032)",
+    title: "The Unknown",
+    story: "A mysterious sound echoes through the abandoned city. The traveller turns towards the darkness. Something is waiting beyond the shadows.",
+    quote: "Sometimes the greatest fear is what we cannot see.",
+    frequency: 110
+  },
+
+  surprise: {
+    background: "linear-gradient(135deg,#473b9c,#cb668e)",
+    title: "Beyond the Horizon",
+    story: "The clouds suddenly part. A magnificent floating city appears above the horizon. Everything the traveller believed was suddenly transformed.",
+    quote: "We were looking at the wrong sky.",
+    frequency: 523
+  },
+
+  calm: {
+    background: "linear-gradient(135deg,#176b69,#9bbda0)",
+    title: "The Quiet Beginning",
+    story: "The traveller sits beside a peaceful lake. The wind moves gently through the trees. For once, there is nowhere else to go.",
+    quote: "Sometimes peace is the greatest adventure.",
+    frequency: 330
+  }
+};
+
+let selectedEmotion = null;
+let sceneNumber = 0;
+let audio = null;
+let oscillator = null;
+let gain = null;
+
+const cinema = document.getElementById("cinema");
+const title = document.getElementById("title");
+const story = document.getElementById("story");
+const quote = document.getElementById("quote");
+const status = document.getElementById("status");
+const intensity = document.getElementById("intensity");
+
+function updateCinema() {
+  const emotion = emotions[selectedEmotion];
+  if (!emotion) return;
+
+  cinema.style.background = emotion.background;
+
+  title.textContent = sceneNumber === 0
+    ? emotion.title
+    : sceneNumber === 1
+      ? "The Story Evolves"
+      : "A New Possibility";
+
+  story.textContent = emotion.story +
+    (sceneNumber > 0
+      ? " The traveller pauses, and the journey takes another direction."
+      : "");
+
+  quote.textContent = '"' + emotion.quote + '"';
+
+  cinema.style.filter =
+    "brightness(" + (0.75 + Number(intensity.value) * 0.05) + ")";
+
+  if (audio && oscillator) {
+    oscillator.frequency.setTargetAtTime(
+      emotion.frequency,
+      audio.currentTime,
+      0.5
+    );
+    gain.gain.setTargetAtTime(
+      Number(intensity.value) / 100,
+      audio.currentTime,
+      0.5
+    );
+  }
+}
+
+document.querySelectorAll("[data-emotion]").forEach(button => {
+  button.addEventListener("click", () => {
+    selectedEmotion = button.dataset.emotion;
+    sceneNumber = 0;
+
+    document.querySelectorAll("[data-emotion]").forEach(b => {
+      b.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    updateCinema();
+
+    status.textContent =
+      "Emotion engine updated: " + selectedEmotion.toUpperCase();
+  });
+});
+
+intensity.addEventListener("input", () => {
+  document.getElementById("level").textContent = intensity.value;
+  updateCinema();
+});
+
+document.getElementById("next").addEventListener("click", () => {
+  if (!selectedEmotion) {
+    status.textContent = "Please select an emotion first.";
+    return;
+  }
+
+  sceneNumber++;
+  updateCinema();
+
+  status.textContent = "Cinematic scene " + (sceneNumber + 1) + " updated.";
+});
+
+document.getElementById("sound").addEventListener("click", async () => {
+  if (!audio) {
+    audio = new (window.AudioContext || window.webkitAudioContext)();
+    oscillator = audio.createOscillator();
+    gain = audio.createGain();
+
+    oscillator.type = "sine";
+    gain.gain.value = 0;
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+    oscillator.start();
+  }
+
+  if (audio.state === "suspended") {
+    await audio.resume();
+  }
+
+  if (!selectedEmotion) {
+    status.textContent = "Sound ready. Select an emotion first.";
+    return;
+  }
+
+  updateCinema();
+  status.textContent = "Ambient sound enabled.";
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  selectedEmotion = null;
+  sceneNumber = 0;
+
+  cinema.style.background =
+    "linear-gradient(135deg,#152b50,#49315f)";
+  cinema.style.filter = "none";
+
+  title.textContent = "The Last Light";
+  story.textContent =
+    "A traveller enters an abandoned city. The last light of the evening touches the horizon. What should this story feel like?";
+  quote.textContent = '"Every journey begins with a feeling."';
+
+  document.querySelectorAll("[data-emotion]").forEach(b => {
+    b.classList.remove("active");
+  });
+
+  status.textContent = "Experience restarted. Waiting for input.";
+});
+
+function viewerFeedback(feedback) {
+  document.getElementById("feedbackStatus").textContent =
+    "Viewer response received: " + feedback +
+    ". Thank you for shaping the experience!";
+}
+
+</script>
+
+</body>
+</html>
